@@ -1,55 +1,43 @@
-export type PlatformName = 'Meta (FB/IG)' | 'Google Ads' | 'TikTok' | 'LinkedIn' | 'Snapchat' | 'Organic / Direct';
-
-export interface SalesRep {
-  id: string;
-  name: string;
-  email?: string;
-  phone?: string;
-  status?: 'Active' | 'Inactive'; // 🌟 Added status field
-}
+export type PlatformName = 'Meta (FB/IG)' | 'Google Ads' | 'TikTok' | 'LinkedIn' | 'Snapchat';
 
 export interface Lead {
   id: string;
   customerName: string;
-  email: string;
+  email?: string;
   phone: string;
   platform: PlatformName;
-  assignedSalesId: string;
-  assignedSalesName: string;
-  status: 'New' | 'Contacted' | 'Qualified' | 'Closed Won' | 'Closed Lost';
-  dateAdded: string;
-
-  // 🎯 Campaign Tracking Attributes
-  campaignName?: string;     // e.g. "Dubai_Summer_Promo_2026"
-  campaignId?: string;       // Dynamic ID from Meta / Google Webhooks
-  source?: string;           // e.g. "cpc", "social", "whatsapp_ad"
-  adSet?: string;            // e.g. "UAE_Business_Owners_30-50"
-  adSetId?: string;     // 👈 Add this
-  adId?: string;             // Specific Ad creative identifier
-  landingPageUrl?: string;   // URL where lead was captured
+  assignedSalesId?: string | null;
+  assignedSalesName?: string | null;
+  status: string;
+  dateAdded?: string;
+  remark?: string;
+  campaignName?: string;
+  campaignId?: string;
+  adSet?: string;
+  adSetId?: string;
 }
 
 export interface DailySpendLog {
   id: string;
   date: string;
   platform: PlatformName;
-  campaignName?: string;     // 🎯 Optional: Track spend per specific campaign
-  campaignId?: string; // 👈 Add this
+  campaignName?: string;
+  campaignId?: string;
   spendAmount: number;
   clicks: number;
-  cpc?: number;
-  results?: number; // 👈 Leads count / Results
+  cpc: number;
+  results?: number;
 }
 
-export interface CampaignTarget {
-  id?: string;
-  platform: PlatformName;
-  campaignName?: string;     // 🎯 Optional: Target budget per campaign
-  targetBudget: number;
-  fromDate?: string;
-  toDate?: string;
+export interface SalesRep {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  password?: string;
+  role?: 'admin' | 'sales_executive';
+  status?: 'Active' | 'Inactive';
 }
-
 
 export interface Campaign {
   id: string;
@@ -65,4 +53,17 @@ export interface AdSet {
   name: string;
   metaAdSetId?: string;
   status: 'ACTIVE' | 'PAUSED';
+}
+
+export interface CampaignTarget {
+  id: string;
+  campaignName: string;
+  targetLeads: number;
+  maxDailySpend?: number;
+}
+
+export interface PlatformReport {
+  platform: PlatformName;
+  totalLeads: number;
+  totalSpend: number;
 }
