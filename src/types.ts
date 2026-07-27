@@ -60,10 +60,18 @@ export interface CampaignTarget {
   campaignName: string;
   targetLeads: number;
   maxDailySpend?: number;
+  platform?: PlatformName;
+  targetBudget?: number;
 }
 
 export interface PlatformReport {
   platform: PlatformName;
   totalLeads: number;
   totalSpend: number;
+  totalClicks?: number;
+  targetBudget?: number;
+  avgCPC?: number;
+  costPerLead?: number;
+  balanceToSpend?: number;
+  budgetSpentPercent?: number;
 }
